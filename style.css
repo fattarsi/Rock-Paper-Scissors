@@ -1,0 +1,72 @@
+body
+{
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+button
+{
+    width: 100px;
+    height: 100px;
+    border-radius: 10px;
+    position: relative;
+    left: 550px;
+    background-color: rgb(136, 136, 136);
+}
+#handDisplay
+{
+    width: 350px;
+    height: 50px;
+    border: none;
+    font-size: 65px;
+    position: relative;
+    left: -425px;
+    font-family: Georgia, 'Times New Roman', Times, serif; 
+    align-items: end;
+}
+#WLDisplay
+{
+    width: 300px;
+    height: 50px;
+    border: none;
+    font-size: 65px;
+    position: relative;
+    top: -150px;
+    left: 550px;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+#GameDisplay
+{
+    width: 315px;
+    height: 75px;
+    border: none;
+    font-size: 65px;
+    position: relative;
+    top: 250px;
+    left: 585px;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+#WinCountDisplay
+{
+    width: 315px;
+    height: 75px;
+    border: none;
+    font-size: 65px;
+    position: relative;
+    top: 350px;
+    left: 125px;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+#LoseCountDisplay
+{
+    width: 315px;
+    height: 75px;
+    border: none;
+    font-size: 65px;
+    position: relative;
+    top: 350px;
+    left: 125px;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
