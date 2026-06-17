@@ -8,17 +8,34 @@
  </head>
  <body>
     <div id = "Game">
+        <input id = "opponentDisplay" readonly>
+
+        <div id = "opponentoptions">
+            <div class = "opponent">
+                <div class = "bubble" id = "bubble-paperOnly"></div>
+                <button onclick = "selectOpponent('paperOnly')"> Paper Only </button>
+            </div>
+            <div class = "opponent">
+                <div class = "bubble" id = "bubble-bruno"></div>
+                <button onclick = "selectOpponent('bruno')"> Bruno the Undefeated </button>
+            </div>
+            <div class = "opponent">
+                <div class = "bubble" id = "bubble-punchingBag"></div>
+                <button onclick = "selectOpponent('punchingBag')"> The Punching Bag </button>
+            </div>
+        </div>
+
         <input id = "handDisplay" readonly>
-        
+
         <input id = "WLDisplay" readonly>
-        
+
         <div id = "playeroptions">
             <button onclick = "RockPaperScissors('0')"> Rock </button>
             <button onclick = "RockPaperScissors('1')"> Paper </button>
-            <button onclick = "RockPaperScissors('2')"> Scissors </button>
+            <button id = "scissorsButton" onclick = "RockPaperScissors('2')"> Scissors </button>
         </div>
         <input id = "GameDisplay" readonly>
-        
+
         <div id = "ScoreBoard" readonly>
             <input id = "WinCountDisplay" readonly>
             <input id = "LoseCountDisplay" readonly>

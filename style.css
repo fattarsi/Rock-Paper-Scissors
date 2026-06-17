@@ -6,12 +6,66 @@ body
     align-items: center;
     height: 100vh;
 }
-#playeroptions
+#playeroptions,
+#opponentoptions
 {
     display: flex;
     justify-content: center;
     gap: 20px;
     flex-wrap: wrap;
+}
+#opponentoptions button
+{
+    background-color: rgb(90, 90, 120);
+    color: white;
+    height: 60px;
+}
+.opponent
+{
+    position: relative;
+    display: flex;
+}
+.bubble
+{
+    position: absolute;
+    bottom: calc(100% + 12px);
+    left: 50%;
+    transform: translateX(-50%) scale(0.8);
+    width: max-content;
+    max-width: 200px;
+    padding: 10px 14px;
+    background-color: white;
+    color: black;
+    border: 2px solid rgb(90, 90, 120);
+    border-radius: 14px;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 16px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 20;
+}
+.bubble::after
+{
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 9px solid transparent;
+    border-top-color: rgb(90, 90, 120);
+}
+.bubble.show
+{
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+}
+#scissorsButton
+{
+    transition: left 0.1s ease, top 0.1s ease;
+    z-index: 10;
 }
 button
 {
@@ -22,6 +76,7 @@ button
     background-color: rgb(136, 136, 136);
     font-family: Georgia, 'Times New Roman', Times, serif;
 }
+#opponentDisplay,
 #handDisplay,
 #WLDisplay,
 #GameDisplay,
