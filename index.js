@@ -42,7 +42,100 @@ const brunoTaunts = [
 
 let opponent = "paperOnly";
 let bubbleTimeout;
+let gameOver = false;
 selectOpponent("paperOnly");
+
+// The (very rare) moment Bruno actually loses.
+function defeatBruno()
+{
+    gameOver = true;
+
+    const brunoButton = document.getElementById("brunoButton");
+    brunoButton.textContent = "Bruno the Defeated";
+    brunoButton.classList.add("defeated");
+
+    showBubble("bruno", "No... NOOO! This is impossible!");
+
+    dropGlitter();
+
+    // Freeze the game until the page is refreshed.
+    const buttons = document.querySelectorAll("button");
+    for(let i = 0; i < buttons.length; i++)
+    {
+        buttons[i].disabled = true;
+    }
+
+    // Bruno breaks down crying, then shrugs it off, then flies away.
+    brunoButton.classList.add("crying");
+    cryTears(brunoButton);
+
+    setTimeout(function()
+    {
+        brunoButton.classList.remove("crying");
+        brunoButton.classList.add("shrug");
+        showBubble("bruno", "...eh. Whatever. 🤷");
+    }, 2500);
+
+    setTimeout(function()
+    {
+        brunoButton.classList.remove("shrug");
+        brunoButton.classList.add("flyaway");
+    }, 4200);
+}
+
+// Spawn falling tears from the bottom of Bruno's button while he sobs.
+function cryTears(button)
+{
+    let bursts = 0;
+    const tearTimer = setInterval(function()
+    {
+        const rect = button.getBoundingClientRect();
+        spawnTear(rect.left + rect.width * 0.3, rect.bottom - 20);
+        spawnTear(rect.left + rect.width * 0.7, rect.bottom - 20);
+
+        bursts += 1;
+        if(bursts > 8)
+        {
+            clearInterval(tearTimer);
+        }
+    }, 250);
+}
+
+function spawnTear(x, y)
+{
+    const tear = document.createElement("div");
+    tear.className = "tear";
+    tear.style.left = x + "px";
+    tear.style.top = y + "px";
+    document.body.appendChild(tear);
+
+    setTimeout(function()
+    {
+        tear.remove();
+    }, 1200);
+}
+
+// Rain glitter from the top of the page (keeps falling until refresh).
+function dropGlitter()
+{
+    const colors = ["#ffd700", "#ff69b4", "#00e5ff", "#7CFC00", "#ff4500", "#da70d6"];
+
+    for(let i = 0; i < 150; i++)
+    {
+        const piece = document.createElement("div");
+        piece.className = "glitter";
+
+        const size = 6 + Math.random() * 8;
+        piece.style.width = size + "px";
+        piece.style.height = size + "px";
+        piece.style.left = (Math.random() * 100) + "vw";
+        piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.animationDuration = (2 + Math.random() * 3) + "s";
+        piece.style.animationDelay = (Math.random() * 2) + "s";
+
+        document.body.appendChild(piece);
+    }
+}
 
 // Pop a speech bubble out of the given opponent's button.
 function showBubble(name, message)
@@ -125,6 +218,12 @@ scissorsButton.addEventListener("focus", dodgeScissors);
 
 function RockPaperScissors(hand)
 {
+    // Once Bruno is defeated the game is frozen until the page is refreshed.
+    if(gameOver)
+    {
+        return;
+    }
+
     gamesPlayed += 1;
     gameDisplay.value = "Games: " + gamesPlayed;
 
@@ -135,8 +234,16 @@ function RockPaperScissors(hand)
     }
     else if(opponent == "bruno")
     {
-        // Bruno cheats: he picks whatever beats your hand. You always lose.
-        randomValue = (Number(hand) + 1) % 3;
+        // Bruno cheats: he picks whatever beats your hand. You almost always lose...
+        // ...but there is a 1 in 100 chance he slips up and you actually win.
+        if(Math.floor(Math.random() * 100) == 0)
+        {
+            randomValue = (Number(hand) + 2) % 3;
+        }
+        else
+        {
+            randomValue = (Number(hand) + 1) % 3;
+        }
     }
     else if(opponent == "punchingBag")
     {
@@ -158,6 +265,10 @@ function RockPaperScissors(hand)
         {
             const taunt = punchingBagTaunts[Math.floor(Math.random() * punchingBagTaunts.length)];
             showBubble("punchingBag", taunt);
+        }
+        else if(opponent == "bruno")
+        {
+            defeatBruno();
         }
     }
     else if(winOrLose == "2")

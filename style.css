@@ -25,6 +25,82 @@ body
     position: relative;
     display: flex;
 }
+#opponentoptions button.defeated
+{
+    background-color: red !important;
+    color: white !important;
+}
+#opponentoptions button.crying
+{
+    animation: sob 0.3s ease-in-out infinite;
+}
+#opponentoptions button.shrug
+{
+    animation: shrug 0.7s ease-in-out 2;
+}
+#opponentoptions button.flyaway
+{
+    animation: flyaway 1.6s ease-in forwards;
+}
+@keyframes sob
+{
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    25%      { transform: translateY(2px) rotate(-4deg); }
+    75%      { transform: translateY(2px) rotate(4deg); }
+}
+@keyframes shrug
+{
+    0%   { transform: translateY(0) rotate(0deg); }
+    25%  { transform: translateY(-8px) rotate(-6deg); }
+    50%  { transform: translateY(-12px) rotate(6deg); }
+    75%  { transform: translateY(-8px) rotate(-4deg); }
+    100% { transform: translateY(0) rotate(0deg); }
+}
+@keyframes flyaway
+{
+    0%   { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+    18%  { transform: translate(0, 18px) rotate(0deg) scale(1); opacity: 1; }
+    100% { transform: translate(60vw, -130vh) rotate(720deg) scale(0.15); opacity: 0; }
+}
+.tear
+{
+    position: fixed;
+    width: 8px;
+    height: 12px;
+    background-color: #4aa3ff;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    pointer-events: none;
+    z-index: 60;
+    animation: teardrop 1.1s ease-in forwards;
+}
+@keyframes teardrop
+{
+    0%   { transform: translateY(0) scale(0.6); opacity: 0; }
+    20%  { opacity: 1; }
+    100% { transform: translateY(80px) scale(1); opacity: 0; }
+}
+.glitter
+{
+    position: fixed;
+    top: 0;
+    border-radius: 2px;
+    pointer-events: none;
+    z-index: 50;
+    animation-name: glitterfall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+@keyframes glitterfall
+{
+    0%
+    {
+        transform: translateY(-10vh) rotate(0deg);
+    }
+    100%
+    {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
 .bubble
 {
     position: absolute;
